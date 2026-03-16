@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<xmi:XMI xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:connectorconfiguration="http://www.bonitasoft.org/model/connector/configuration" xmlns:decision="http://www.bonitasoft.org/ns/bpm/process/decision" xmlns:definition="http://www.bonitasoft.org/ns/connector/definition/6.1" xmlns:expression="http://www.bonitasoft.org/ns/bpm/expression" xmlns:notation="http://www.eclipse.org/gmf/runtime/1.0.3/notation" xmlns:parameter="http://www.bonitasoft.org/ns/bpm/parameter" xmlns:process="http://www.bonitasoft.org/ns/bpm/process">
+<xmi:XMI xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:actormapping="http://www.bonitasoft.org/ns/actormapping/6.0" xmlns:configuration="http://www.bonitasoft.org/ns/bpm/configuration" xmlns:connectorconfiguration="http://www.bonitasoft.org/model/connector/configuration" xmlns:decision="http://www.bonitasoft.org/ns/bpm/process/decision" xmlns:definition="http://www.bonitasoft.org/ns/connector/definition/6.1" xmlns:expression="http://www.bonitasoft.org/ns/bpm/expression" xmlns:notation="http://www.eclipse.org/gmf/runtime/1.0.3/notation" xmlns:parameter="http://www.bonitasoft.org/ns/bpm/parameter" xmlns:process="http://www.bonitasoft.org/ns/bpm/process">
   <process:MainProcess xmi:id="_yBZV0BKsEeWPr7pxbi20Rg" name="Procurement request" bonitaModelVersion="8">
     <elements xmi:type="process:Pool" xmi:id="_yBZV0RKsEeWPr7pxbi20Rg" documentation="Process for a procurement request" name="Procurement request">
       <elements xmi:type="process:Lane" xmi:id="_yBZ84BKsEeWPr7pxbi20Rg" name="Requestor" actor="_yBZ9gxKsEeWPr7pxbi20Rg">
@@ -881,6 +881,99 @@
         <condition xmi:type="expression:Expression" xmi:id="_--IqstohEem3nK4z4KeV0A" name="" returnType="java.lang.Boolean" returnTypeFixed="true"/>
       </connections>
       <actors xmi:type="process:Actor" xmi:id="_yBZ9gxKsEeWPr7pxbi20Rg" documentation="This is an example of actor that is mapped to any ACME users" name="Employee actor" initiator="true"/>
+      <configurations xmi:type="configuration:Configuration" xmi:id="_WZygYCE7EfGsfvudGZ329w" name="Production" version="8" username="walter.bates">
+        <actorMappings xmi:type="actormapping:ActorMappingsType" xmi:id="_WZ3Y4CE7EfGsfvudGZ329w">
+          <actorMapping xmi:type="actormapping:ActorMapping" xmi:id="_WZ3Y4SE7EfGsfvudGZ329w" name="Employee actor">
+            <groups xmi:type="actormapping:Groups" xmi:id="_WZ3Y4iE7EfGsfvudGZ329w">
+              <group>/acme</group>
+            </groups>
+            <memberships xmi:type="actormapping:Membership" xmi:id="_WZ3Y4yE7EfGsfvudGZ329w"/>
+            <roles xmi:type="actormapping:Roles" xmi:id="_WZ3Y5CE7EfGsfvudGZ329w"/>
+            <users xmi:type="actormapping:Users" xmi:id="_WZ3Y5SE7EfGsfvudGZ329w"/>
+          </actorMapping>
+        </actorMappings>
+        <definitionMappings xmi:type="configuration:DefinitionMapping" xmi:id="_WZygYSE7EfGsfvudGZ329w" type="CONNECTOR" definitionId="document-templating" definitionVersion="1.0.1" implementationId="document-templating-impl" implementationVersion="2.3.0"/>
+        <definitionMappings xmi:type="configuration:DefinitionMapping" xmi:id="_WZygYiE7EfGsfvudGZ329w" type="CONNECTOR" definitionId="document-converter" definitionVersion="1.0.2" implementationId="document-converter-impl" implementationVersion="2.3.0"/>
+        <definitionMappings xmi:type="configuration:DefinitionMapping" xmi:id="_WZygYyE7EfGsfvudGZ329w" type="CONNECTOR" definitionId="rest-file-put" definitionVersion="1.0.0" implementationId="rest-file-put-impl" implementationVersion="1.2.0"/>
+        <definitionMappings xmi:type="configuration:DefinitionMapping" xmi:id="_WZygZCE7EfGsfvudGZ329w" type="CONNECTOR" definitionId="rest-post" definitionVersion="1.3.0" implementationId="rest-post-impl" implementationVersion="1.2.0"/>
+        <definitionMappings xmi:type="configuration:DefinitionMapping" xmi:id="_WZygZSE7EfGsfvudGZ329w" type="ACTOR_FILTER" definitionId="bonita-actorfilter-initiator" definitionVersion="1.0" implementationId="bonita-actorfilter-initiator-impl" implementationVersion="1.0.0"/>
+        <processDependencies xmi:type="configuration:FragmentContainer" xmi:id="_WZygZiE7EfGsfvudGZ329w" id="CONNECTOR">
+          <children xmi:type="configuration:FragmentContainer" xmi:id="_WZygZyE7EfGsfvudGZ329w" id="document-templating-impl-2.3.0">
+            <fragments xmi:type="configuration:Fragment" xmi:id="_WZygaCE7EfGsfvudGZ329w" key="document-templating-impl -- 2.3.0" value="bonita-connector-document-templating-2.3.0.jar" type="CONNECTOR"/>
+            <fragments xmi:type="configuration:Fragment" xmi:id="_WZygaSE7EfGsfvudGZ329w" key="document-templating-impl -- 2.3.0" value="activation-1.1.1.jar" type="CONNECTOR"/>
+            <fragments xmi:type="configuration:Fragment" xmi:id="_WZygaiE7EfGsfvudGZ329w" key="document-templating-impl -- 2.3.0" value="commons-text-1.10.0.jar" type="CONNECTOR"/>
+            <fragments xmi:type="configuration:Fragment" xmi:id="_WZygayE7EfGsfvudGZ329w" key="document-templating-impl -- 2.3.0" value="fr.opensagres.odfdom.converter.core-2.0.4.jar" type="CONNECTOR"/>
+            <fragments xmi:type="configuration:Fragment" xmi:id="_WZygbCE7EfGsfvudGZ329w" key="document-templating-impl -- 2.3.0" value="fr.opensagres.odfdom.converter.pdf-2.0.4.jar" type="CONNECTOR"/>
+            <fragments xmi:type="configuration:Fragment" xmi:id="_WZygbSE7EfGsfvudGZ329w" key="document-templating-impl -- 2.3.0" value="fr.opensagres.odfdom.converter.xhtml-2.0.4.jar" type="CONNECTOR"/>
+            <fragments xmi:type="configuration:Fragment" xmi:id="_WZygbiE7EfGsfvudGZ329w" key="document-templating-impl -- 2.3.0" value="fr.opensagres.xdocreport.converter-2.0.4.jar" type="CONNECTOR"/>
+            <fragments xmi:type="configuration:Fragment" xmi:id="_WZygbyE7EfGsfvudGZ329w" key="document-templating-impl -- 2.3.0" value="fr.opensagres.xdocreport.converter.odt.odfdom-2.0.4.jar" type="CONNECTOR"/>
+            <fragments xmi:type="configuration:Fragment" xmi:id="_WZygcCE7EfGsfvudGZ329w" key="document-templating-impl -- 2.3.0" value="fr.opensagres.xdocreport.core-2.0.4.jar" type="CONNECTOR"/>
+            <fragments xmi:type="configuration:Fragment" xmi:id="_WZygcSE7EfGsfvudGZ329w" key="document-templating-impl -- 2.3.0" value="fr.opensagres.xdocreport.document-2.0.4.jar" type="CONNECTOR"/>
+            <fragments xmi:type="configuration:Fragment" xmi:id="_WZygciE7EfGsfvudGZ329w" key="document-templating-impl -- 2.3.0" value="fr.opensagres.xdocreport.document.docx-2.0.4.jar" type="CONNECTOR"/>
+            <fragments xmi:type="configuration:Fragment" xmi:id="_WZygcyE7EfGsfvudGZ329w" key="document-templating-impl -- 2.3.0" value="fr.opensagres.xdocreport.document.odt-2.0.4.jar" type="CONNECTOR"/>
+            <fragments xmi:type="configuration:Fragment" xmi:id="_WZygdCE7EfGsfvudGZ329w" key="document-templating-impl -- 2.3.0" value="fr.opensagres.xdocreport.itext.extension-2.0.4.jar" type="CONNECTOR"/>
+            <fragments xmi:type="configuration:Fragment" xmi:id="_WZygdSE7EfGsfvudGZ329w" key="document-templating-impl -- 2.3.0" value="fr.opensagres.xdocreport.template-2.0.4.jar" type="CONNECTOR"/>
+            <fragments xmi:type="configuration:Fragment" xmi:id="_WZygdiE7EfGsfvudGZ329w" key="document-templating-impl -- 2.3.0" value="fr.opensagres.xdocreport.template.velocity-2.0.4.jar" type="CONNECTOR"/>
+            <fragments xmi:type="configuration:Fragment" xmi:id="_WZygdyE7EfGsfvudGZ329w" key="document-templating-impl -- 2.3.0" value="itext-2.1.7.jar" type="CONNECTOR"/>
+            <fragments xmi:type="configuration:Fragment" xmi:id="_WZygeCE7EfGsfvudGZ329w" key="document-templating-impl -- 2.3.0" value="odfdom-java-0.8.7.jar" type="CONNECTOR"/>
+            <fragments xmi:type="configuration:Fragment" xmi:id="_WZygeSE7EfGsfvudGZ329w" key="document-templating-impl -- 2.3.0" value="oro-2.0.8.jar" type="CONNECTOR"/>
+            <fragments xmi:type="configuration:Fragment" xmi:id="_WZygeiE7EfGsfvudGZ329w" key="document-templating-impl -- 2.3.0" value="velocity-engine-core-2.3.jar" type="CONNECTOR"/>
+            <fragments xmi:type="configuration:Fragment" xmi:id="_WZygeyE7EfGsfvudGZ329w" key="document-templating-impl -- 2.3.0" value="velocity-tools-generic-1.4.jar" type="CONNECTOR"/>
+            <fragments xmi:type="configuration:Fragment" xmi:id="_WZygfCE7EfGsfvudGZ329w" key="document-templating-impl -- 2.3.0" value="xercesImpl-2.9.1.jar" type="CONNECTOR"/>
+          </children>
+          <children xmi:type="configuration:FragmentContainer" xmi:id="_WZygfSE7EfGsfvudGZ329w" id="document-converter-impl-2.3.0">
+            <fragments xmi:type="configuration:Fragment" xmi:id="_WZygfiE7EfGsfvudGZ329w" key="document-converter-impl -- 2.3.0" value="bonita-connector-document-converter-2.3.0.jar" type="CONNECTOR"/>
+            <fragments xmi:type="configuration:Fragment" xmi:id="_WZygfyE7EfGsfvudGZ329w" key="document-converter-impl -- 2.3.0" value="SparseBitSet-1.2.jar" type="CONNECTOR"/>
+            <fragments xmi:type="configuration:Fragment" xmi:id="_WZyggCE7EfGsfvudGZ329w" key="document-converter-impl -- 2.3.0" value="activation-1.1.1.jar" type="CONNECTOR"/>
+            <fragments xmi:type="configuration:Fragment" xmi:id="_WZyggSE7EfGsfvudGZ329w" key="document-converter-impl -- 2.3.0" value="commons-collections4-4.4.jar" type="CONNECTOR"/>
+            <fragments xmi:type="configuration:Fragment" xmi:id="_WZyggiE7EfGsfvudGZ329w" key="document-converter-impl -- 2.3.0" value="commons-compress-1.21.jar" exported="false" type="CONNECTOR"/>
+            <fragments xmi:type="configuration:Fragment" xmi:id="_WZyggyE7EfGsfvudGZ329w" key="document-converter-impl -- 2.3.0" value="commons-math3-3.6.1.jar" exported="false" type="CONNECTOR"/>
+            <fragments xmi:type="configuration:Fragment" xmi:id="_WZyghCE7EfGsfvudGZ329w" key="document-converter-impl -- 2.3.0" value="curvesapi-1.06.jar" type="CONNECTOR"/>
+            <fragments xmi:type="configuration:Fragment" xmi:id="_WZyghSE7EfGsfvudGZ329w" key="document-converter-impl -- 2.3.0" value="fr.opensagres.odfdom.converter.core-2.0.4.jar" type="CONNECTOR"/>
+            <fragments xmi:type="configuration:Fragment" xmi:id="_WZyghiE7EfGsfvudGZ329w" key="document-converter-impl -- 2.3.0" value="fr.opensagres.odfdom.converter.pdf-2.0.4.jar" type="CONNECTOR"/>
+            <fragments xmi:type="configuration:Fragment" xmi:id="_WZyghyE7EfGsfvudGZ329w" key="document-converter-impl -- 2.3.0" value="fr.opensagres.odfdom.converter.xhtml-2.0.4.jar" type="CONNECTOR"/>
+            <fragments xmi:type="configuration:Fragment" xmi:id="_WZygiCE7EfGsfvudGZ329w" key="document-converter-impl -- 2.3.0" value="fr.opensagres.poi.xwpf.converter.core-2.0.4.jar" type="CONNECTOR"/>
+            <fragments xmi:type="configuration:Fragment" xmi:id="_WZygiSE7EfGsfvudGZ329w" key="document-converter-impl -- 2.3.0" value="fr.opensagres.poi.xwpf.converter.pdf-2.0.4.jar" type="CONNECTOR"/>
+            <fragments xmi:type="configuration:Fragment" xmi:id="_WZygiiE7EfGsfvudGZ329w" key="document-converter-impl -- 2.3.0" value="fr.opensagres.poi.xwpf.converter.xhtml-2.0.4.jar" type="CONNECTOR"/>
+            <fragments xmi:type="configuration:Fragment" xmi:id="_WZygiyE7EfGsfvudGZ329w" key="document-converter-impl -- 2.3.0" value="fr.opensagres.xdocreport.converter-2.0.4.jar" type="CONNECTOR"/>
+            <fragments xmi:type="configuration:Fragment" xmi:id="_WZygjCE7EfGsfvudGZ329w" key="document-converter-impl -- 2.3.0" value="fr.opensagres.xdocreport.converter.docx.xwpf-2.0.4.jar" type="CONNECTOR"/>
+            <fragments xmi:type="configuration:Fragment" xmi:id="_WZygjSE7EfGsfvudGZ329w" key="document-converter-impl -- 2.3.0" value="fr.opensagres.xdocreport.converter.odt.odfdom-2.0.4.jar" type="CONNECTOR"/>
+            <fragments xmi:type="configuration:Fragment" xmi:id="_WZzHcCE7EfGsfvudGZ329w" key="document-converter-impl -- 2.3.0" value="fr.opensagres.xdocreport.core-2.0.4.jar" type="CONNECTOR"/>
+            <fragments xmi:type="configuration:Fragment" xmi:id="_WZzHcSE7EfGsfvudGZ329w" key="document-converter-impl -- 2.3.0" value="fr.opensagres.xdocreport.document-2.0.4.jar" type="CONNECTOR"/>
+            <fragments xmi:type="configuration:Fragment" xmi:id="_WZzHciE7EfGsfvudGZ329w" key="document-converter-impl -- 2.3.0" value="fr.opensagres.xdocreport.document.docx-2.0.4.jar" type="CONNECTOR"/>
+            <fragments xmi:type="configuration:Fragment" xmi:id="_WZzHcyE7EfGsfvudGZ329w" key="document-converter-impl -- 2.3.0" value="fr.opensagres.xdocreport.document.odt-2.0.4.jar" type="CONNECTOR"/>
+            <fragments xmi:type="configuration:Fragment" xmi:id="_WZzHdCE7EfGsfvudGZ329w" key="document-converter-impl -- 2.3.0" value="fr.opensagres.xdocreport.itext.extension-2.0.4.jar" type="CONNECTOR"/>
+            <fragments xmi:type="configuration:Fragment" xmi:id="_WZzHdSE7EfGsfvudGZ329w" key="document-converter-impl -- 2.3.0" value="fr.opensagres.xdocreport.template-2.0.4.jar" type="CONNECTOR"/>
+            <fragments xmi:type="configuration:Fragment" xmi:id="_WZzHdiE7EfGsfvudGZ329w" key="document-converter-impl -- 2.3.0" value="itext-2.1.7.jar" type="CONNECTOR"/>
+            <fragments xmi:type="configuration:Fragment" xmi:id="_WZzHdyE7EfGsfvudGZ329w" key="document-converter-impl -- 2.3.0" value="log4j-api-2.17.1.jar" type="CONNECTOR"/>
+            <fragments xmi:type="configuration:Fragment" xmi:id="_WZzHeCE7EfGsfvudGZ329w" key="document-converter-impl -- 2.3.0" value="log4j-core-2.17.1.jar" type="CONNECTOR"/>
+            <fragments xmi:type="configuration:Fragment" xmi:id="_WZzHeSE7EfGsfvudGZ329w" key="document-converter-impl -- 2.3.0" value="odfdom-java-0.8.7.jar" type="CONNECTOR"/>
+            <fragments xmi:type="configuration:Fragment" xmi:id="_WZzHeiE7EfGsfvudGZ329w" key="document-converter-impl -- 2.3.0" value="poi-5.2.0.jar" type="CONNECTOR"/>
+            <fragments xmi:type="configuration:Fragment" xmi:id="_WZzHeyE7EfGsfvudGZ329w" key="document-converter-impl -- 2.3.0" value="poi-ooxml-5.2.0.jar" type="CONNECTOR"/>
+            <fragments xmi:type="configuration:Fragment" xmi:id="_WZzHfCE7EfGsfvudGZ329w" key="document-converter-impl -- 2.3.0" value="poi-ooxml-full-5.2.0.jar" type="CONNECTOR"/>
+            <fragments xmi:type="configuration:Fragment" xmi:id="_WZzHfSE7EfGsfvudGZ329w" key="document-converter-impl -- 2.3.0" value="xercesImpl-2.9.1.jar" type="CONNECTOR"/>
+            <fragments xmi:type="configuration:Fragment" xmi:id="_WZzHfiE7EfGsfvudGZ329w" key="document-converter-impl -- 2.3.0" value="xmlbeans-5.0.3.jar" type="CONNECTOR"/>
+          </children>
+          <children xmi:type="configuration:FragmentContainer" xmi:id="_WZzHfyE7EfGsfvudGZ329w" id="rest-file-put-impl-1.2.0">
+            <fragments xmi:type="configuration:Fragment" xmi:id="_WZzHgCE7EfGsfvudGZ329w" key="rest-file-put-impl -- 1.2.0" value="bonita-connector-rest-1.2.0.jar" type="CONNECTOR"/>
+          </children>
+          <children xmi:type="configuration:FragmentContainer" xmi:id="_WZzHgSE7EfGsfvudGZ329w" id="rest-post-impl-1.2.0">
+            <fragments xmi:type="configuration:Fragment" xmi:id="_WZzHgiE7EfGsfvudGZ329w" key="rest-post-impl -- 1.2.0" value="bonita-connector-rest-1.2.0.jar" type="CONNECTOR"/>
+          </children>
+        </processDependencies>
+        <processDependencies xmi:type="configuration:FragmentContainer" xmi:id="_WZzHgyE7EfGsfvudGZ329w" id="GROOVY_SCRIPT"/>
+        <processDependencies xmi:type="configuration:FragmentContainer" xmi:id="_WZzHhCE7EfGsfvudGZ329w" id="ACTOR_FILTER">
+          <children xmi:type="configuration:FragmentContainer" xmi:id="_WZzHhSE7EfGsfvudGZ329w" id="bonita-actorfilter-initiator-impl-1.0.0">
+            <fragments xmi:type="configuration:Fragment" xmi:id="_WZzHhiE7EfGsfvudGZ329w" key="bonita-actorfilter-initiator-impl -- 1.0.0" value="bonita-actorfilter-initiator-1.0.0.jar" type="ACTOR_FILTER"/>
+          </children>
+        </processDependencies>
+        <processDependencies xmi:type="configuration:FragmentContainer" xmi:id="_WZzHhyE7EfGsfvudGZ329w" id="OTHER"/>
+        <applicationDependencies xmi:type="configuration:FragmentContainer" xmi:id="_WZzHiCE7EfGsfvudGZ329w" id="GROOVY_SCRIPT"/>
+        <parameters xmi:type="parameter:Parameter" xmi:id="_WZ3Y5iE7EfGsfvudGZ329w" name="sharepointParentFolder" typeClassname="java.lang.String" description="use this parameter to store the ID of the Sharepoint Drive that you need to use as part of the URL for your REST calls&#xD;&#xA;"/>
+        <parameters xmi:type="parameter:Parameter" xmi:id="_WZ3_8CE7EfGsfvudGZ329w" name="sharepointTenant" typeClassname="java.lang.String" description="The directory tenant that you want to request permission from. This can be in GUID or friendly name format (e.g. abcdef..onmicrosoft.com)"/>
+        <parameters xmi:type="parameter:Parameter" xmi:id="_WZ3_8SE7EfGsfvudGZ329w" name="azureClientID" typeClassname="java.lang.String" description="The Application ID that the Azure app registration portal assigned when you registered your app."/>
+        <parameters xmi:type="parameter:Parameter" xmi:id="_WZ3_8iE7EfGsfvudGZ329w" name="azureClientSecret" typeClassname="java.lang.String" description="The Application Secret that you generated for your app in the app registration portal. Ensure that it is URL encoded."/>
+      </configurations>
       <parameters xmi:type="parameter:Parameter" xmi:id="_JeoowFEnEeyRA_m9wzMnTg" name="sharepointParentFolder" typeClassname="java.lang.String" description="use this parameter to store the ID of the Sharepoint Drive that you need to use as part of the URL for your REST calls&#xD;&#xA;"/>
       <parameters xmi:type="parameter:Parameter" xmi:id="_sVz_kFkVEeyvmZL7s4onFw" name="sharepointTenant" typeClassname="java.lang.String" description="The directory tenant that you want to request permission from. This can be in GUID or friendly name format (e.g. abcdef..onmicrosoft.com)"/>
       <parameters xmi:type="parameter:Parameter" xmi:id="_T_h7wFkWEeyvmZL7s4onFw" name="azureClientID" typeClassname="java.lang.String" description="The Application ID that the Azure app registration portal assigned when you registered your app."/>
